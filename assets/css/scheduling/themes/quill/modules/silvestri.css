@@ -1018,3 +1018,38 @@ html.si-lock,html.si-lock body{overflow:hidden!important}
 @media (prefers-reduced-motion: reduce) {
   .quill-theme-wrapper :is(.step-circle, .duration-card, .action-button, .calendar-day) { transition: none !important; transform: none !important; }
 }
+
+/* ---- Piel 2: arreglos (diciembre 2026) ----------------------------------- */
+
+/* El horario elegido quedaba blanco sobre blanco: la regla de horarios de la
+   piel 2 pisaba la del seleccionado. */
+.quill-theme-wrapper .slot-list__slot.slot-list__slot--selected,
+.quill-theme-wrapper .slot-list__slot.slot-list__slot--selected:hover {
+  background: var(--silv-azul) !important;
+  border-color: var(--silv-azul) !important;
+  color: var(--silv-crema) !important;
+}
+
+/* Tira de días de la semana: tarjetas blancas, el día elegido en azul. */
+.quill-theme-wrapper .week-day-cell {
+  background: var(--silv-blanco) !important;
+  border: 1px solid var(--silv-linea) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transition: background-color 250ms ease, border-color 250ms ease, transform 300ms cubic-bezier(.2, 0, 0, 1) !important;
+}
+.quill-theme-wrapper .week-day-cell:hover:not(:disabled) { border-color: var(--silv-azul) !important; background: var(--silv-blanco) !important; }
+.quill-theme-wrapper .week-day-cell:disabled { background: transparent !important; border-color: transparent !important; opacity: .45; }
+.quill-theme-wrapper .week-day-cell.selected,
+.quill-theme-wrapper .week-day-cell.selected:hover:not(:disabled) {
+  background: var(--silv-azul) !important;
+  border-color: var(--silv-azul) !important;
+  transform: none;
+}
+.quill-theme-wrapper .week-day-cell .week-day-name { font-family: var(--font-stack-silvestri); font-weight: 400 !important; color: var(--silv-gris-texto) !important; }
+.quill-theme-wrapper .week-day-cell .week-day-number { font-family: var(--font-stack-silvestri); font-weight: 500 !important; color: var(--silv-azul) !important; }
+.quill-theme-wrapper .week-day-cell.selected :is(.week-day-name, .week-day-number) { color: var(--silv-crema) !important; }
+
+/* Sin selector de zona horaria: los horarios se muestran en la hora del
+   navegador (Buenos Aires para quien está en Argentina) y gana lugar. */
+.quill-theme-wrapper .schedule-timezone-area { display: none !important; }
