@@ -841,3 +841,180 @@ html.si-lock,html.si-lock body{overflow:hidden!important}
 }
 /* el mensaje "No quedan horarios" también era blanco en computadora */
 .quill-theme-wrapper .slot-list__body .text-center :is(p,svg){color:#4d4a4a!important}
+
+/* ==========================================================================
+   Piel 2 (diciembre 2026) — la agenda con el estilo de la landing nueva
+
+   La landing pasó a crema #f8f7f0 + azul marino #1d233b, títulos en
+   Newsreader, texto en Inter, botones en minúscula y esquinas suaves.
+   Este bloque va al final y pisa lo de arriba; para volver a la piel
+   anterior alcanza con borrarlo (y las dos @font-face de Newsreader).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root:root {
+  --silv-carbon: #1d233b;
+  --silv-azul: #1d233b;
+  --silv-crema: #f8f7f0;
+  --silv-blanco: #ffffff;
+  --silv-gris-texto: #4a5068;
+  --silv-linea: #dcdbd2;
+
+  --silv-fg-65: rgba(29, 35, 59, 0.62);
+  --silv-fg-40: rgba(29, 35, 59, 0.4);
+  --silv-fg-25: rgba(29, 35, 59, 0.2);
+  --silv-fg-12: rgba(29, 35, 59, 0.08);
+  --silv-fg-06: rgba(29, 35, 59, 0.05);
+  --silv-fill-hover: #141a2e;
+
+  --font-stack-silvestri: "Inter Variable", "Inter", var(--font-system-sans);
+  --font-heading-silvestri: "Newsreader Variable", "Newsreader", Georgia, serif;
+
+  --border-subtle: var(--silv-linea);
+  --border-light: var(--silv-linea);
+  --border-medium: var(--silv-linea);
+  --input-border-glass: var(--silv-linea);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --button-radius: 8px;
+  --button-radius-sm: 6px;
+  --input-border-radius: 8px;
+}
+
+/* Tarjeta blanca con sombra suave, como las tarjetas de la landing. */
+.quill-theme-wrapper .glass-morphism-card {
+  background: var(--silv-blanco) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(20, 26, 46, 0.06), 0 10px 30px -12px rgba(20, 26, 46, 0.14) !important;
+}
+.quill-theme-wrapper .glass-morphism-card > div {
+  padding-left: clamp(1.25rem, 5cqi, 2.75rem);
+  padding-right: clamp(1.25rem, 5cqi, 2.75rem);
+}
+
+/* La barra de pasos queda sobre el fondo, sin tarjeta propia. */
+.quill-theme-wrapper .step-navigation-wrapper :is(.step-navigation-card, .glass-morphism-card) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Títulos en Newsreader, peso normal. */
+.quill-theme-wrapper :is(h1, h2, h3, .overview-title, .section-header, .duration-card-title, .slot-list__heading, .booking-heading, .confirmation-title, .schedule-title) {
+  font-family: var(--font-heading-silvestri) !important;
+  font-weight: 400 !important;
+}
+
+/* Pasos: círculos llenos en azul, etiquetas en minúscula. */
+.quill-theme-wrapper .step-navigation-wrapper .step-navigation-card { border-bottom-color: var(--silv-linea) !important; }
+.quill-theme-wrapper .step-connector { background: var(--silv-linea) !important; transition: background-color 400ms ease; }
+.quill-theme-wrapper .step-circle {
+  border-color: var(--silv-linea) !important;
+  background: var(--silv-crema) !important;
+  transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease, transform 500ms cubic-bezier(.05, .7, .1, 1);
+}
+.quill-theme-wrapper .step-circle span { font-family: var(--font-stack-silvestri) !important; font-size: 0.72rem !important; }
+.quill-theme-wrapper :is(.step-circle--active, .step-circle--completed) {
+  background: var(--silv-azul) !important;
+  border-color: var(--silv-azul) !important;
+  color: var(--silv-crema) !important;
+}
+.quill-theme-wrapper .step-circle--active { transform: scale(1.08); }
+.quill-theme-wrapper .step-item-wrapper .step-label {
+  font-size: 0.78rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+/* Rótulos chicos: como los "eyebrow" de la landing. */
+.quill-theme-wrapper :is(.schedule-duration-label, .slot-list__period-label, .booking-datetime, label.label, .form-field__label, .duration-card-badge) {
+  font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+}
+
+/* Tipo de consulta. */
+.quill-theme-wrapper .duration-card {
+  border-radius: 10px !important;
+  border-color: var(--silv-linea) !important;
+  transition: border-color 250ms ease, box-shadow 250ms ease, transform 300ms cubic-bezier(.2, 0, 0, 1);
+}
+.quill-theme-wrapper .duration-card--unselected:hover { border-color: var(--silv-azul) !important; transform: translateY(-2px); }
+.quill-theme-wrapper .duration-card--selected { border-color: var(--silv-azul) !important; box-shadow: inset 0 0 0 1px var(--silv-azul) !important; }
+.quill-theme-wrapper .duration-card-badge { border-radius: 999px !important; background: var(--silv-fg-06) !important; border-color: transparent !important; text-transform: none; }
+
+/* Botones: como "Agendar videollamada" de la landing. */
+.quill-theme-wrapper :is(.action-button, .calendar-download-button) {
+  border-radius: 8px !important;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none;
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, transform 300ms cubic-bezier(.22, 1, .36, 1), box-shadow 300ms ease;
+}
+.quill-theme-wrapper .action-button--primary:hover:not(:disabled) {
+  background: var(--silv-fill-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -10px rgba(20, 26, 46, 0.55);
+}
+
+/* Calendario: días redondos. */
+.quill-theme-wrapper .calendar-day {
+  border-radius: 50% !important;
+  font-weight: 400 !important;
+  transition: background-color 250ms ease, color 250ms ease, transform 400ms cubic-bezier(.05, .7, .1, 1);
+}
+.quill-theme-wrapper .calendar-day:not(.calendar-day--unavailable):not(.calendar-day--selected):hover { background: var(--silv-fg-12) !important; }
+.quill-theme-wrapper .calendar-day--selected { transform: scale(1.06); }
+
+/* Horarios. */
+.quill-theme-wrapper .slot-list__slot {
+  border-radius: 8px !important;
+  border-color: var(--silv-linea) !important;
+  background: var(--silv-blanco) !important;
+  font-weight: 400 !important;
+}
+.quill-theme-wrapper .slot-list__slot:hover:not(:disabled) { border-color: var(--silv-azul) !important; }
+
+/* Zona horaria y formulario. */
+.quill-theme-wrapper :is(.tz-picker__trigger, .tz-picker__panel) { border-radius: 8px !important; border-color: var(--silv-linea) !important; }
+.quill-theme-wrapper :is(input.input, select.input, textarea.input) {
+  border-radius: 8px !important;
+  border-color: var(--silv-linea) !important;
+  background: var(--silv-blanco) !important;
+}
+.quill-theme-wrapper :is(input.input, select.input, textarea.input):focus {
+  border-color: var(--silv-azul) !important;
+  box-shadow: 0 0 0 3px rgba(29, 35, 59, 0.1) !important;
+}
+
+/* Foto del perfil: sin el aro fino. */
+.quill-theme-wrapper .overview-avatar { border-color: var(--silv-linea) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .quill-theme-wrapper :is(.step-circle, .duration-card, .action-button, .calendar-day) { transition: none !important; transform: none !important; }
+}
