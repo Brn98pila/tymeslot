@@ -1118,3 +1118,51 @@ html[data-embedded] .quill-theme-wrapper .schedule-content-area > .w-full { just
 .quill-theme-wrapper .schedule-card-header { justify-content: center !important; text-align: center !important; }
 .quill-theme-wrapper .schedule-card-header > .flex-1 { flex: 0 1 auto !important; }
 .quill-theme-wrapper .schedule-title { text-align: center !important; }
+
+/* Teléfono: sin el rótulo "Horarios disponibles" (se entiende solo); queda para lectores de pantalla */
+@container scheduling (max-width: 639px) {
+  .quill-theme-wrapper .slot-list__heading {
+    position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important;
+    padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important;
+  }
+}
+
+/* ---- Pasos 1-2-3-4: animación cada vez que se completa uno ---- */
+/* la línea hacia el paso nuevo se llena de izquierda a derecha */
+.quill-theme-wrapper .step-connector.step-connector--active {
+  position: relative !important; overflow: hidden !important; background: var(--silv-linea) !important;
+}
+.quill-theme-wrapper .step-connector.step-connector--active::after {
+  content: ""; position: absolute; inset: 0; background: var(--silv-azul); border-radius: inherit;
+  transform-origin: left center; animation: silvLlenar 650ms cubic-bezier(.2, 0, 0, 1) both;
+}
+@keyframes silvLlenar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* el paso actual aparece con un pequeño latido y un anillo que se expande */
+.quill-theme-wrapper .step-item-wrapper:has(.step-label--current) .step-circle {
+  animation: silvPaso 750ms cubic-bezier(.2, 0, 0, 1) 300ms both;
+}
+@keyframes silvPaso {
+  0%   { transform: scale(.6);  box-shadow: 0 0 0 0 rgba(29, 35, 59, .35); }
+  55%  { transform: scale(1.18); }
+  100% { transform: scale(1.08); box-shadow: 0 0 0 12px rgba(29, 35, 59, 0); }
+}
+
+/* los pasos ya completados cambian el número por un tilde */
+.quill-theme-wrapper .step-item-wrapper:has(.step-label--completed) .step-circle { position: relative; }
+.quill-theme-wrapper .step-item-wrapper:has(.step-label--completed) .step-circle span { opacity: 0 !important; }
+.quill-theme-wrapper .step-item-wrapper:has(.step-label--completed) .step-circle::after {
+  content: ""; position: absolute; left: 50%; top: 46%; width: 6px; height: 11px;
+  border: solid var(--silv-crema); border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg); animation: silvTilde 450ms cubic-bezier(.2, 0, 0, 1) both;
+}
+@keyframes silvTilde {
+  from { transform: translate(-50%, -50%) rotate(45deg) scale(0); opacity: 0; }
+  to   { transform: translate(-50%, -50%) rotate(45deg) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quill-theme-wrapper .step-connector.step-connector--active::after,
+  .quill-theme-wrapper .step-item-wrapper .step-circle,
+  .quill-theme-wrapper .step-item-wrapper .step-circle::after { animation: none !important; }
+}
