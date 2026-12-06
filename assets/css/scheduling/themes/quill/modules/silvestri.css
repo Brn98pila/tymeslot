@@ -1064,3 +1064,46 @@ html.si-lock,html.si-lock body{overflow:hidden!important}
 @media (max-width: 360px) {
   .quill-theme-wrapper .action-button { padding-left: 10px !important; padding-right: 10px !important; font-size: 14px !important; }
 }
+
+/* ---- Paso 2 (fecha y hora) más ordenado, al estilo de la agenda de Google ---- */
+
+/* Incrustada en la web: el contenido arranca arriba, sin hueco sobre la tarjeta */
+html[data-embedded] .quill-theme-wrapper .content-area > .quill-container,
+html[data-embedded] .quill-theme-wrapper .quill-container > div > .stack { margin-top: 0 !important; margin-bottom: auto !important; }
+html[data-embedded] .quill-theme-wrapper .schedule-content-area > .w-full { justify-content: flex-start !important; }
+.quill-theme-wrapper .glass-morphism-card.calendar-card { min-height: 0 !important; }
+
+/* Encabezado más corto: el plazo ya se ve en los días disponibles */
+.quill-theme-wrapper .schedule-advance-notice { display: none !important; }
+.quill-theme-wrapper .schedule-card-header { margin-bottom: 12px !important; }
+
+/* Días del mes: círculos fijos; los disponibles con fondo suave, como en Google */
+.quill-theme-wrapper .calendar-month-grid { gap: 6px 0 !important; }
+.quill-theme-wrapper .calendar-day {
+  width: 40px !important; height: 40px !important; min-height: 40px !important;
+  padding: 0 !important; justify-self: center; border-radius: 50% !important;
+  font-size: 14px !important; transform: none !important;
+}
+.quill-theme-wrapper .calendar-day.calendar-day--unavailable { background: transparent !important; border-color: transparent !important; }
+.quill-theme-wrapper .calendar-day:not(.calendar-day--unavailable):not(.calendar-day--selected) {
+  background: rgba(29, 35, 59, .07) !important; border-color: transparent !important; font-weight: 600 !important;
+}
+.quill-theme-wrapper .calendar-day:not(.calendar-day--unavailable):not(.calendar-day--selected):hover { background: rgba(29, 35, 59, .14) !important; }
+.quill-theme-wrapper .calendar-weekday { font-size: 11px !important; letter-spacing: .04em; text-transform: uppercase; }
+
+/* Horarios: sin rótulos de mañana/tarde/noche, en una sola lista ordenada */
+.quill-theme-wrapper .slot-list__period-label { display: none !important; }
+.quill-theme-wrapper .slot-list__period, .quill-theme-wrapper .slot-list__period > .slot-list__grid { display: contents !important; }
+.quill-theme-wrapper .slot-list__groups { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; margin: 0 !important; }
+.quill-theme-wrapper .slot-list__slot { min-height: 44px !important; font-size: 14px !important; }
+.quill-theme-wrapper .slot-list__heading { margin-bottom: 10px !important; }
+
+/* Computadora: calendario a la izquierda y una columna de horarios a la derecha */
+@container scheduling (min-width: 640px) {
+  .quill-theme-wrapper .calendar-slots-container { flex-direction: row !important; gap: 28px !important; align-items: flex-start !important; overflow: visible !important; }
+  .quill-theme-wrapper .calendar-section { flex: 1 1 auto !important; padding: 4px 0 !important; }
+  .quill-theme-wrapper .slot-list { flex: 0 0 230px !important; width: 230px !important; padding-left: 28px !important; border-left: 1px solid rgba(29, 35, 59, .12) !important; }
+  .quill-theme-wrapper .slot-list__body { max-height: 330px !important; overflow-y: auto !important; padding-right: 8px !important; }
+  .quill-theme-wrapper .slot-list__groups { grid-template-columns: 1fr !important; }
+  .quill-theme-wrapper .schedule-actions { margin-top: 20px !important; }
+}
