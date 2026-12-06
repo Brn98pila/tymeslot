@@ -1107,3 +1107,14 @@ html[data-embedded] .quill-theme-wrapper .schedule-content-area > .w-full { just
   .quill-theme-wrapper .slot-list__groups { grid-template-columns: 1fr !important; }
   .quill-theme-wrapper .schedule-actions { margin-top: 20px !important; }
 }
+
+/* Navegación de mes/semana: solo aparece cuando hace falta (los turnos se dan
+   con una semana de anticipación; si la semana cruza de mes, vuelve a verse) */
+.quill-theme-wrapper .calendar-nav-button:disabled { visibility: hidden !important; }
+.quill-theme-wrapper .calendar-month-header:not(:has(.calendar-nav-button:not(:disabled))),
+.quill-theme-wrapper .weekly-nav-row:not(:has(.calendar-nav-button:not(:disabled))) { display: none !important; }
+
+/* Título del paso centrado */
+.quill-theme-wrapper .schedule-card-header { justify-content: center !important; text-align: center !important; }
+.quill-theme-wrapper .schedule-card-header > .flex-1 { flex: 0 1 auto !important; }
+.quill-theme-wrapper .schedule-title { text-align: center !important; }
