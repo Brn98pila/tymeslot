@@ -1053,3 +1053,14 @@ html.si-lock,html.si-lock body{overflow:hidden!important}
 /* Sin selector de zona horaria: los horarios se muestran en la hora del
    navegador (Buenos Aires para quien está en Argentina) y gana lugar. */
 .quill-theme-wrapper .schedule-timezone-area { display: none !important; }
+
+/* Teléfono: nombre y correo uno debajo del otro (el correo de ejemplo se cortaba)
+   y botones de un solo renglón aun en pantallas de 320 px. */
+@media (max-width: 480px) {
+  .quill-theme-wrapper .booking-inline-fields { display: flex !important; flex-direction: column !important; gap: 8px !important; }
+  .quill-theme-wrapper .booking-inline-fields > * { width: 100% !important; }
+}
+.quill-theme-wrapper .action-button { white-space: nowrap !important; }
+@media (max-width: 360px) {
+  .quill-theme-wrapper .action-button { padding-left: 10px !important; padding-right: 10px !important; font-size: 14px !important; }
+}
